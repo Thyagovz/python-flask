@@ -55,7 +55,7 @@ def update_task(id):
         data = request.get_json()
         task.title = data["title"]
         task.description = data["description"]
-        task.completed = data["completed"] 
+        task.completed = data["completed"]
 
         print(task)
         return jsonify({"message": "Tarefa atualizada com sucesso"})
