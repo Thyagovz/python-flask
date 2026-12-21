@@ -47,18 +47,17 @@ def update_task(id):
     for t in tasks:
         if t.id == id:
             task = t
+            break
 
-        print(task)
-        if task == None:
-            return jsonify({"message": "Não foi possível encontrar atividade"}), 404
+    if task is None:
+        return jsonify({"message": "Não foi possível encontrar atividade"}), 404
 
-        data = request.get_json()
-        task.title = data["title"]
-        task.description = data["description"]
-        task.completed = data["completed"]
+    data = request.get_json()
+    task.title = data["title"]
+    task.description = data["description"]
+    task.completed = data["completed"]
 
-        print(task)
-        return jsonify({"message": "Tarefa atualizada com sucesso"})
+    return jsonify({"message": "Tarefa atualizada com sucesso"})
 
 
 @app.route("/tasks/<int:id>", methods=["DELETE"])
