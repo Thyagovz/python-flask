@@ -51,3 +51,15 @@ def test_update_task():
     assert updated_task["title"] == payload["title"]
     assert updated_task["description"] == payload["description"]
     assert updated_task["completed"] == payload["completed"]
+
+
+def test_delete_task():
+    assert tasks
+    task_id = tasks[0]
+
+    response = requests.delete(f"{BASE_URL}/tasks/{task_id}")
+    assert response.status_code == 200
+    assert "message" in response.json()
+
+    response = requests.get(f"{BASE_URL}/tasks/{task_id}")
+    assert response.status_code == 404
